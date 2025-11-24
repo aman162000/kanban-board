@@ -22,5 +22,17 @@
     "@vitejs/plugin-react": "^1.3.0",
     "sass": "^1.52.3",
     "vite": "^2.9.9"
-  }
+  },
+  "description": "<h1 align=\"center\">Kanban board</h1>",
+  "main": "data.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aman162000/kanban-board.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/aman162000/kanban-board/issues"
+  },
+  "homepage": "https://github.com/aman162000/kanban-board#readme"
 }
