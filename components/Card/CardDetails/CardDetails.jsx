@@ -183,7 +183,7 @@ export default function CardDetails(props) {
                 <div className="progress__bar mt-2 mb-2">
                   <div className="progress flex-1">
                     <div
-                      class="progress-bar"
+                      className="progress-bar"
                       role="progressbar"
                       style={{ width: calculatePercent() + "%" }}
                       aria-valuenow="75"
@@ -232,7 +232,7 @@ export default function CardDetails(props) {
                   )}
 
                   <Editable
-                    parentClass={"task__editable"}
+                    parentclassName={"task__editable"}
                     name={"Add Task"}
                     btnName={"Add task"}
                     onSubmit={addTask}

@@ -9,6 +9,8 @@ export default function Board(props) {
   const [show, setShow] = useState(false);
   const [dropdown, setDropdown] = useState(false);
 
+  console.log(show, dropdown);
+
   useEffect(() => {
     document.addEventListener("keypress", (e) => {
       if (e.code === "Enter") setShow(false);
@@ -52,13 +54,13 @@ export default function Board(props) {
             setDropdown(true);
           }}
         >
-          <MoreHorizontal />
+          <MoreHorizontal onClick={() => setDropdown(dropdown ? false : true)} />
           {dropdown && (
             <Dropdown
-              class="board__dropdown"
-              onClose={() => {
-                setDropdown(false);
-              }}
+              className="board__dropdown"
+              // onClose={() => {
+              //   setDropdown(!dropdown);
+              // }}
             >
               <p onClick={() => props.removeBoard(props.id)}>Delete Board</p>
             </Dropdown>
