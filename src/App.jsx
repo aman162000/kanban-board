@@ -52,17 +52,17 @@ function App() {
     return tempData;
   };
 
-  // const dragCardInSameBoard = (source, destination) => {
-  //   let tempData = Array.from(data);
-  //   console.log("Data", tempData);
-  //   const index = tempData.findIndex(
-  //     (item) => item.id.toString() === source.droppableId
-  //   );
-  //   console.log(tempData[index], index);
-  //   let [removedCard] = tempData[index].card.splice(source.index, 1);
-  //   tempData[index].card.splice(destination.index, 0, removedCard);
-  //   setData(tempData);
-  // };
+  const dragCardInSameBoard = (source, destination) => {
+    let tempData = Array.from(data);
+    console.log("Data", tempData);
+    const index = tempData.findIndex(
+      (item) => item.id.toString() === source.droppableId
+    );
+    console.log(tempData[index], index);
+    let [removedCard] = tempData[index].card.splice(source.index, 1);
+    tempData[index].card.splice(destination.index, 0, removedCard);
+    setData(tempData);
+  };
 
   const addCard = (title, bid) => {
     const index = data.findIndex((item) => item.id === bid);
@@ -144,13 +144,14 @@ function App() {
                 card={item.card}
                 setName={setName}
                 addCard={addCard}
+                dragCardInSameBoard={dragCardInSameBoard}
                 removeCard={removeCard}
                 removeBoard={removeBoard}
                 updateCard={updateCard}
               />
             ))}
             <Editable
-              class={"add__board"}
+              className={"add__board"}
               name={"Add Board"}
               btnName={"Add Board"}
               onSubmit={addBoard}
